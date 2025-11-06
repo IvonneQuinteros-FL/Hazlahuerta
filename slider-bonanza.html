@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Slider Haz La Huerta</title>
+
+<style>
+
+  .js-slider {
+
+    width: 70%;
+
+    max-width: 720px;
+
+    height: 300px;
+
+    margin: 30px auto;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+
+    position: relative;
+
+  }
+
+
+
+  .slides {
+
+    display: flex;
+
+    transition: transform 0.6s ease;
+
+    width: 100%;
+
+  }
+
+
+
+  .slide {
+
+    min-width: 100%;
+
+    box-sizing: border-box;
+
+  }
+
+
+
+  .slide img {
+
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    display: block;
+
+  }
+
+
+
+  button.prev, button.next {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background: rgba(0,0,0,0.4);
+
+    border: none;
+
+    color: white;
+
+    font-size: 24px;
+
+    padding: 8px 14px;
+
+    cursor: pointer;
+
+    border-radius: 50%;
+
+    z-index: 10;
+
+  }
+
+
+
+  button.prev { left: 10px; }
+
+  button.next { right: 10px; }
+
+
+
+  button:hover {
+
+    background: rgba(0,0,0,0.7);
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="js-slider">
+
+  <div class="slides">
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_0279.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_0829.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_0640.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_0822.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_0470.jpg" alt=""></div>
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_4673.JPG" alt=""></div>
+
+    <div class="slide"><img src="https://jumpseller.s3.eu-west-1.amazonaws.com/store/haz-la-huerta/assets/IMG_4685.JPG" alt=""></div>
+
+    <div class="slide"><img src="https://images.jumpseller.com/store/haz-la-huerta/assets/IMG_4685.JPG?1762385985" alt=""></div>
+
+  </div>
+
+  <button class="prev">⟨</button>
+
+  <button class="next">⟩</button>
+
+</div>
+
+
+
+<script>
+
+  const slides = document.querySelector('.slides');
+
+  const slide = document.querySelectorAll('.slide');
+
+  let index = 0;
+
+  const total = slide.length;
+
+
+
+  function showSlide(i) {
+
+    index = (i + total) % total;
+
+    slides.style.transform = `translateX(-${index * 100}%)`;
+
+  }
+
+
+
+  document.querySelector('.next').addEventListener('click', () => showSlide(index + 1));
+
+  document.querySelector('.prev').addEventListener('click', () => showSlide(index - 1));
+
+
+
+  // autoplay
+
+  setInterval(() => showSlide(index + 1), 4000);
+
+</script>
+
+
+
+</body>
+
+</html>
